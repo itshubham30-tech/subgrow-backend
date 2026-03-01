@@ -11,9 +11,9 @@ def get_connection():
     parsed = urlparse(database_url)
 
     return mysql.connector.connect(
-        host=parsed.hostname,
-        user=parsed.username,
-        password=parsed.password,
-        database=parsed.path[1:],  # remove starting '/'
-        port=parsed.port
-    )
+    host=parsed.hostname,
+    user=parsed.username,
+    password=parsed.password,
+    database=parsed.path[1:],
+    port=parsed.port if parsed.port else 3306
+)
