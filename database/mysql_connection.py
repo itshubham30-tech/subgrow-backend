@@ -1,13 +1,19 @@
+import os
 import mysql.connector
-
-from config import config
-
+from urllib.parse import urlparse
 
 def get_connection():
+    database_url = os.getenv("DATABASE_URL")
+
+    if not database_url:
+        raise Exception("DATABASE_URL not set in environment variables")
+
+    parsed = urlparse(database_url)
+
     return mysql.connector.connect(
-        host=config.DB_HOST,
-        port=config.DB_PORT,
-        user=config.DB_USER,
-        password=config.DB_PASSWORD,
-        database=config.DB_NAME,
+        host=parsed.hostname,
+        user=parsed.username,
+        password=parsed.password,
+        database=parsed.path[1:],  # remove starting '/'
+        port=parsed.port
     )
